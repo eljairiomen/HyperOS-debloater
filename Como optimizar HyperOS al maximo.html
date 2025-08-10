@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía para Configurar y Optimizar HyperOS 2</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0f172a;
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(90deg, #6366f1, #3b82f6);
+            padding: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0px 3px 6px rgba(0,0,0,0.2);
+        }
+        h1 {
+            margin: 0;
+        }
+        main {
+            padding: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+        section {
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #93c5fd;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 5px;
+        }
+        .highlight {
+            color: #facc15;
+            font-weight: bold;
+        }
+        code {
+            background: #1e293b;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: #1e293b;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        table th, table td {
+            border: 1px solid #334155;
+            padding: 10px;
+            text-align: left;
+        }
+        table th {
+            background-color: #3b82f6;
+            color: white;
+        }
+        table tr:nth-child(even) {
+            background-color: #0f172a;
+        }
+        .tips {
+            background-color: #1e3a8a;
+            padding: 15px;
+            border-left: 5px solid #facc15;
+            border-radius: 5px;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #1e293b;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        .copy-btn {
+            background: linear-gradient(90deg,#10b981,#059669);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        .note {
+            background: rgba(255,255,255,0.03);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 12px;
+            color: #cfe5ff;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Guía Completa para Configurar y Optimizar HyperOS 2</h1>
+    <p>Configura tu Xiaomi como un profesional, incluso si eres principiante</p>
+</header>
+
+<main>
+
+<section>
+    <h2>1. Primeros pasos tras instalar HyperOS 2</h2>
+    <p>Cuando enciendas tu dispositivo con <span class="highlight">HyperOS 2</span> por primera vez, lo más importante es completar la configuración inicial. 
+    Conecta tu teléfono a una red Wi-Fi estable, inicia sesión con tu cuenta de Xiaomi (o crea una si aún no tienes una) y revisa si hay actualizaciones disponibles en 
+    <strong>Ajustes → Acerca del teléfono → Actualización del sistema</strong>. Esto garantiza que tengas los últimos parches de seguridad y mejoras.</p>
+</section>
+
+<section>
+    <h2>2. Ajustes básicos para mejorar la experiencia</h2>
+    <ul>
+        <li><strong>Brillo y modo oscuro:</strong> Activa el modo oscuro desde <strong>Ajustes → Pantalla</strong> para ahorrar batería en pantallas AMOLED.</li>
+        <li><strong>Animaciones:</strong> Ve a <strong>Ajustes adicionales → Opciones de desarrollador</strong> y reduce las escalas de animación a <code>0.5x</code> para mayor fluidez.</li>
+        <li><strong>Permisos:</strong> Revisa en <strong>Privacidad → Permisos</strong> qué apps pueden acceder a tu ubicación, cámara y micrófono.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>3. Limpieza del sistema (Debloat con ADB)</h2>
+    <p>Para usuarios que quieran un sistema más ligero, se puede eliminar el bloatware mediante <strong>ADB</strong>. 
+    Esto requiere tener <em>depuración USB</em> activada (en <strong>Opciones de desarrollador</strong>) y ADB instalado en tu PC.</p>
+
+    <div class="tips">
+        💡 <strong>Consejo:</strong> Estos comandos no eliminan las apps permanentemente, solo para el usuario actual. Si restableces el teléfono, volverán.
+    </div>
+
+    <table id="adb-table">
+        <thead>
+            <tr>
+                <th>Comando ADB</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>adb shell pm uninstall --user 0 com.android.chrome</code></td><td>Chrome y su bloatware</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.google.android.apps.tachyon</code></td><td>Google Meet</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.google.android.apps.youtube.music</code></td><td>YouTube Music</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.google.android.videos</code></td><td>Google TV</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.google.android.apps.subscriptions.red</code></td><td>Google One</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.facebook.services</code></td><td>Basura de Facebook</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.facebook.system</code></td><td>Basura de Facebook</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.facebook.appmanager</code></td><td>Basura de Facebook</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.amazon.appmanager</code></td><td>Spyware de Amazon</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.mi.globalbrowser</code></td><td>Navegador Mi</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.xiaomi.glgm</code></td><td>Centro de juegos</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.xiaomi.payment</code></td><td>Monedas Mi</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.mi.global.shop</code></td><td>Tienda Mi</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.miui.miservice</code></td><td>Servicios Mi</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.miui.bugreport</code></td><td>Reporte de bugs</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.miui.cloudbackup</code></td><td>Copia de seguridad en la nube</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.xiaomi.micloud.sdk</code></td><td>Mi Cloud</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.miui.micloudsync</code></td><td>Sincronización de Mi Cloud</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.miui.cloudservice</code></td><td>Servicios de Mi Cloud</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.xiaomi.account</code></td><td>Cuenta Xiaomi</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.miui.analytics</code></td><td>Análisis de apps</td></tr>
+            <tr><td><code>adb shell pm uninstall --user 0 com.miui.msa.global</code></td><td>Anuncios en apps del sistema</td></tr>
+        </tbody>
+    </table>
+
+    <button class="copy-btn" onclick="copyADB()">Copiar todos los comandos ADB</button>
+    <div class="note">Nota: copia y pega en tu terminal tras verificar que ADB reconoce tu dispositivo con <code>adb devices</code>.</div>
+</section>
+
+<section>
+    <h2>4. Alternativas mas simples</h2>
+    <ul>
+        <li>Usar <strong>Activity Launcher</strong> para acceder a menús ocultos del sistema.</li>
+        <li>Configurar <strong>Magisk</strong> para módulos de optimización (solo si tienes root).</li>
+        <li>Instalar un <strong>launcher ligero</strong> como Nova Launcher para reducir consumo de RAM.</li>
+    </ul>
+
+    <p>Si quieres mejorar aún más, considera cambiar la ROM a una versión EU o Xiaomi.EU para menos apps basura y más opciones de personalización.</p>
+</section>
+
+<!-- ---- A partir de aquí: sección extensa de trucos de optimización (~2000 palabras) ---- -->
+
+<section>
+    <h2>Trucos avanzados para sacar el máximo rendimiento de HyperOS 2</h2>
+
+    <p>
+    Esta sección contiene una colección extensa y práctica de trucos (profundos y detallados) destinados a usuarios que desean exprimir al máximo su dispositivo con HyperOS 2.
+    Lee cada punto con atención y aplica solo lo que comprendas; muchos ajustes avanzados requieren respaldo y, en algunos casos, herramientas como ADB o root.
+    </p>
+
+    <h3>Optimización general y administración de recursos</h3>
+    <p>
+    1) Revisa las aplicaciones en segundo plano y aplica restricciones por app: <em>Ajustes → Batería → Administrar uso en segundo plano</em>. Poner en modo restricción las aplicaciones que rara vez usas evita wakelocks y tráfico de red innecesario.
+    </p>
+    <p>
+    2) Usa la función de “Ahorro adaptable” y las políticas de Doze mejoradas que incluye Android moderno: mantén sincronizaciones periódicas pero evita que apps sin prioridad despierten el dispositivo frecuentemente. Para control más fino, usa ADB para listar wakelocks con <code>adb shell dumpsys batteryinfo</code> y <code>adb shell dumpsys deviceidle</code> y diagnosticar qué app despierta el sistema.
+    </p>
+    <p>
+    3) Configura los “buckets” de App Standby: en Opciones de desarrollador hay herramientas para forzar que apps entren en categorías de menor prioridad. Para desarrolladores, el comando <code>adb shell am set-standby-constants</code> permite ajustar tiempos, aunque esto requiere cuidado.
+    </p>
+
+    <h3>Reducción de consumo de red y uso de datos</h3>
+    <p>
+    4) Desactiva la sincronización automática de cuentas que no necesites: <em>Ajustes → Cuentas</em> y quita sincronizaciones de apps que no uses (Google Drive, Fotos automáticas, etc.). Cada sincronización periódica despierta radio y gasta batería.
+    </p>
+    <p>
+    5) Habilita conexiones eficientes: en Wi-Fi, en las opciones avanzadas activa la priorización de redes y desactiva la búsqueda de redes abiertas continuamente. En 5G/4G, configura el modo de red a preferencia equilibrada si no necesitas máxima velocidad constante.
+    </p>
+    <p>
+    6) Usa DNS rápido y seguro: cambiar a DNS over HTTPS (DoH) o DNS over TLS en aplicaciones o en el router mejora latencia y a veces reduce reintentos fallidos que consumen batería. En Android 12+ puedes configurar DNS Privado en Ajustes de red a un proveedor confiable.
+    </p>
+
+    <h3>Batería: configuración y mantenimiento</h3>
+    <p>
+    7) Identifica apps con mayor consumo y restringe: <em>Ajustes → Batería → Uso de la batería</em>, y luego restringe de forma individual. Apps de mensajería pueden estar en lista blanca; otras (juegos con publicidad, apps de streaming) deben estar restringidas.
+    </p>
+    <p>
+    8) Usa herramientas integradas de HyperOS (Modo rendimiento/cargado): alterna entre modos (Ahorro / Equilibrado / Alto rendimiento) según necesidad: juegos (alto rendimiento), uso diario (equilibrado), viaje (ahorro).
+    </p>
+    <p>
+    9) Evita cargadores genéricos de baja calidad: una carga inestable puede provocar ciclos térmicos que aceleran el aging de batería y causar throttling térmico. Mantén el teléfono en lugares frescos mientras carga y no uses fundas que atrapen calor durante cargas rápidas.
+    </p>
+
+    <h3>Fluidez, animaciones y tiempo de respuesta</h3>
+    <p>
+    10) Reduce o elimina animaciones (ya mencionado): baja escalas o desactívalas en Opciones de desarrollador. Esto mejora la sensación de velocidad de la interfaz.
+    </p>
+    <p>
+    11) Activa “Forzar renderizado GPU” y prueba “Forzar 4x MSAA” en opciones de desarrollador solo si tu GPU lo aguanta; esto puede mejorar suavidad en UI y algunos juegos, a costa de mayor consumo energético.
+    </p>
+    <p>
+    12) Ajusta velocidad de muestreo táctil (touch sampling) si tu modelo y ROM lo permiten: algunos dispositivos permiten modificar la tasa de muestreo para mejorar respuesta en juegos (por ejemplo, 120Hz o 240Hz touch sampling). Esto está en ajustes de pantalla o en modo laboratorio del sistema.
+    </p>
+
+    <h3>Almacenamiento y rendimiento de E/S</h3>
+    <p>
+    13) Mantén suficiente espacio libre (al menos 10–15% del almacenamiento): sistemas de archivos y caches funcionan mejor con espacio libre, y Android mantiene buffers y zonas de almacenamiento que degradan si el disco está al 100%.
+    </p>
+    <p>
+    14) Usa fstrim periódicamente: si tu dispositivo soporta TRIM, el sistema lo hace automáticamente, pero puedes forzar con <code>adb shell fstrim -v /data</code> para recuperar rendimiento en bloques.
+    </p>
+    <p>
+    15) Habilita y ajusta ZRAM en kernels o con módulos si tu dispositivo lo soporta: ZRAM comprime memoria en RAM y evita swapping en eMMC/ufs lento. HyperOS puede manejar ZRAM automáticamente, pero con root puedes cambiar el tamaño para optimizar multitarea.
+    </p>
+
+    <h3>CPU, gobernador y throttling</h3>
+    <p>
+    16) Si tienes root y acceso a sysfs, cambia el governor de CPU a uno más agresivo (por ejemplo, performance o schedutil con ajustes personalizados). Cambios en <code>/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor</code> permiten ajustar comportamiento. Atención: mayor rendimiento = mayor calor y consumo.
+    </p>
+    <p>
+    17) Controla cores online/offline para tareas específicas: algunos kernels permiten desactivar big cores para ahorro y reactivarlos con perfiles de rendimiento (útil en ROMs personalizadas).
+    </p>
+    <p>
+    18) Si experimentas throttling térmico, añade perfiles térmicos más permisivos con módulos o kernels personalizados (solo si sabes revertir). Mantén monitorización con <code>adb shell top</code>, <code>dumpsys thermal</code> y apps como Trepn Profiler para ver cuándo ocurre.
+    </p>
+
+    <h3>GPU, juegos y latencia</h3>
+    <p>
+    19) Activa perfiles de juego en HyperOS (Game Turbo) y ajusta prioridad de red, bloqueo de notificaciones y rendimiento GPU para apps específicas.
+    </p>
+    <p>
+    20) Si usas Vulkan-capable games, habilita Vulkan en vez de OpenGL ES si el juego lo soporta —tiende a ser más eficiente en drivers modernos.
+    </p>
+    <p>
+    21) Prueba reducir resolución dinámica (si el kernel/ROM lo soporta) al jugar para mejorar FPS sin temperatura excesiva.
+    </p>
+
+    <h3>Conectividad avanzada</h3>
+    <p>
+    22) Desactiva Bluetooth/Wi-Fi cuando no los necesites. Usa perfiles de ahorro de energía para Bluetooth y evita el uso de escaneo de ubicación por Wi-Fi.
+    </p>
+    <p>
+    23) Para redes móviles, activa la opción de “Preferir redes 4G” si 5G te drena la batería y no necesitas su alta velocidad constantemente.
+    </p>
+
+    <h3>Privacidad, telemetría y análisis</h3>
+    <p>
+    24) Revoca permisos innecesarios y desactiva analítica: en HyperOS revisa los servicios de telemetría (Mi Cloud, MIUI Analytics) y desactiva o limita el envío de datos. Muchos paquetes que envían telemetría pueden ser removidos con ADB (consulta la tabla de debloat).
+    </p>
+    <p>
+    25) Deshabilita anuncios en apps del sistema (paquete <code>com.miui.msa.global</code>) si no lo necesitas. Esto mejora privacidad y, en algunos casos, rendimiento por menos procesos.
+    </p>
+
+    <h3>Backups, restauración y seguridad</h3>
+    <p>
+    26) Haz backups frecuentes antes de probar cambios importantes (Titanium Backup para root, o copias ADB/fastboot/mi cloud). Si algo falla, restaura rápido sin perder datos.
+    </p>
+    <p>
+    27) Mantén desbloqueo biométrico y PIN, pero evita apps de terceros para desbloqueo que agreguen procesos extra. Ajusta el bloqueo automático a tiempos razonables (ej. 15-30 segundos) para balancear seguridad y uso.
+    </p>
+
+    <h3>Comandos ADB y utilidades útiles (resumen práctico)</h3>
+    <p>
+    A modo de referencia rápida, aquí tienes comandos ADB útiles (ejecutar desde PC con ADB instalado):<br>
+    <code>adb devices</code> (verifica conexión), <code>adb shell pm list packages</code> (lista paquetes), <code>adb shell pm uninstall --user 0 &lt;paquete&gt;</code> (remueve para el usuario actual),
+    <code>adb shell dumpsys battery</code> (info batería), <code>adb shell dumpsys deviceidle</code> (Doze), <code>adb shell fstrim -v /data</code> (trim), <code>adb reboot</code> (reiniciar).
+    </p>
+
+    <h3>Consejos finales y buenas prácticas</h3>
+    <p>
+    - Aplica cambios de uno en uno y mide el impacto (usa benchmarks y supervisión de batería).<br>
+    - Documenta lo que haces (guarda comandos y copias) para poder revertir fácilmente.<br>
+    - No mezcles demasiados módulos o kernels de distintas fuentes; usa repositorios y comunidades fiables.<br>
+    - Si no tienes experiencia con root o kernels, limita los ajustes a ADB y a las opciones del sistema; son seguros y reversibles.
+    </p>
+
+    <p>
+    Con estos trucos (desde ajustes sencillos hasta optimizaciones profundas) puedes transformar la experiencia de HyperOS 2: más fluidez, mejor batería, menos procesos innecesarios y mejor control sobre tu dispositivo. Si quieres, puedo convertir esta sección en un checklist paso a paso o generar scripts ADB listos para ejecutar (con instrucciones de seguridad y backup).
+    </p>
+</section>
+
+</main>
+
+<footer>
+    © 2025 Creado por TechAdv.
+</footer>
+
+<script>
+    function copyADB(){
+        // recopilar comandos de la tabla
+        const rows = Array.from(document.querySelectorAll('#adb-table tbody tr'));
+        const commands = rows.map(r => r.querySelector('code').innerText).join('\\n');
+        navigator.clipboard.writeText(commands).then(() => {
+            alert('Comandos ADB copiados al portapapeles.');
+        }).catch(()=>alert('Error al copiar. Copia manualmente desde la tabla.'));
+    }
+</script>
+
+</body>
+</html>
